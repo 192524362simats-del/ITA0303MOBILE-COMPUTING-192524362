@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic Cellular System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0f4f8;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            gap: 15px;
+        }
+
+        .box {
+            padding: 20px;
+            width: 130px;
+            min-height: 65px;
+            background: #d9eaf7;
+            border: 2px solid #2874a6;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .box:hover {
+            background: #85c1e9;
+        }
+
+        .arrow {
+            font-size: 30px;
+            color: #e67e22;
+        }
+
+        #info {
+            padding: 15px;
+            background: #eaf2f8;
+            border-radius: 8px;
+            min-height: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2874a6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Interactive Diagram of a Basic Cellular System</h1>
+
+<p>Click each component to learn about its function.</p>
+
+<div class="diagram">
+
+    <div class="box" onclick="showInfo('Mobile Station')">
+        Mobile Station<br>📱
+    </div>
+
+    <div class="arrow">↔</div>
+
+    <div class="box" onclick="showInfo('Base Transceiver Station')">
+        BTS<br>📡
+    </div>
+
+    <div class="arrow">↔</div>
+
+    <div class="box" onclick="showInfo('Base Station Controller')">
+        BSC<br>🖥️
+    </div>
+
+    <div class="arrow">↔</div>
+
+    <div class="box" onclick="showInfo('Mobile Switching Centre')">
+        MSC<br>☎️
+    </div>
+
+</div>
+
+<h2>Component Description</h2>
+
+<div id="info">
+    Select a component from the diagram to see its description.
+</div>
+
+<br>
+
+<button onclick="showInfo('All')">Show Complete Working</button>
+
+</div>
+
+<script>
+
+function showInfo(component) {
+
+    let message = "";
+
+    switch(component) {
+
+        case "Mobile Station":
+            message = "Mobile Station (MS): The mobile phone used by subscribers to make and receive calls.";
+            break;
+
+        case "Base Transceiver Station":
+            message = "BTS: Communicates wirelessly with mobile phones through radio signals.";
+            break;
+
+        case "Base Station Controller":
+            message = "BSC: Controls multiple BTS stations and manages radio resources and handovers.";
+            break;
+
+        case "Mobile Switching Centre":
+            message = "MSC: Performs call switching, routing, mobility management and connects calls to other networks.";
+            break;
+
+        case "All":
+            message = "Working: The mobile station sends radio signals to BTS. BTS forwards signals to BSC. BSC manages radio resources and connects to MSC. MSC routes the call to the required destination.";
+            break;
+    }
+
+    document.getElementById("info").innerHTML = message;
+}
+
+</script>
+
+</body>
+</html>
