@@ -1,0 +1,57 @@
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+fig, ax = plt.subplots(figsize=(10, 12))
+
+steps = [
+    "Start",
+    "Mobile Station (MS)",
+    "Base Transceiver Station (BTS)",
+    "Base Station Controller (BSC)",
+    "Mobile Switching Centre (MSC)",
+    "Check Subscriber Details\n(HLR / VLR)",
+    "Authentication and Verification",
+    "Call Routing and Switching",
+    "Connect to Destination Network",
+    "Call Communication",
+    "Call Termination",
+    "End"
+]
+
+y = 0.95
+
+for i, step in enumerate(steps):
+    color = "lightgreen" if step in ["Start", "End"] else "lightblue"
+
+    box = FancyBboxPatch(
+        (0.2, y-0.045), 0.6, 0.07,
+        boxstyle="round,pad=0.01",
+        facecolor=color,
+        edgecolor="black"
+    )
+
+    ax.add_patch(box)
+    ax.text(0.5, y-0.01, step,
+            ha="center", va="center", fontsize=9)
+
+    if i < len(steps)-1:
+        ax.annotate(
+            "",
+            xy=(0.5, y-0.085),
+            xytext=(0.5, y-0.05),
+            arrowprops=dict(arrowstyle="->")
+        )
+
+    y -= 0.085
+
+ax.set_xlim(0, 1)
+ax.set_ylim(-0.1, 1)
+ax.axis("off")
+
+plt.title("Flowchart of Network Switching Subsystem (NSS)",
+          fontsize=13, fontweight="bold")
+
+plt.savefig("NSS_Flowchart.png", dpi=300,
+            bbox_inches="tight")
+
+plt.show()
