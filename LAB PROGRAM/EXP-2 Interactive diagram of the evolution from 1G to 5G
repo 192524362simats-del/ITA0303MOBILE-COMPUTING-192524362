@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evolution of Mobile Networks</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eef2f7;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px;
+        }
+
+        .network {
+            background: white;
+            border: 2px solid #2874a6;
+            border-radius: 10px;
+            padding: 20px;
+            width: 130px;
+            cursor: pointer;
+        }
+
+        .network:hover {
+            background: lightblue;
+        }
+
+        #details {
+            background: white;
+            margin: 30px auto;
+            padding: 20px;
+            width: 70%;
+            border-radius: 10px;
+            border: 2px solid darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Evolution of Mobile Networks (1G to 5G)</h1>
+
+<p>Click on each generation to learn about it.</p>
+
+<div class="container">
+
+    <div class="network" onclick="showInfo(1)">
+        <h2>1G</h2>
+        <p>1980s</p>
+        <p>Analog</p>
+    </div>
+
+    <div class="network" onclick="showInfo(2)">
+        <h2>2G</h2>
+        <p>1990s</p>
+        <p>Digital</p>
+    </div>
+
+    <div class="network" onclick="showInfo(3)">
+        <h2>3G</h2>
+        <p>2000s</p>
+        <p>Internet</p>
+    </div>
+
+    <div class="network" onclick="showInfo(4)">
+        <h2>4G</h2>
+        <p>2010s</p>
+        <p>High Speed</p>
+    </div>
+
+    <div class="network" onclick="showInfo(5)">
+        <h2>5G</h2>
+        <p>2020s</p>
+        <p>Ultra Speed</p>
+    </div>
+
+</div>
+
+<div id="details">
+    <h2>Mobile Network Information</h2>
+    <p>Select a generation above to view details.</p>
+</div>
+
+<script>
+function showInfo(gen) {
+
+    let data = {
+        1: ["1G - First Generation",
+            "Analog communication.",
+            "Voice calls only.",
+            "Low security and poor voice quality."],
+
+        2: ["2G - Second Generation",
+            "Digital communication.",
+            "SMS and MMS services.",
+            "Better security and voice quality."],
+
+        3: ["3G - Third Generation",
+            "Mobile internet technology.",
+            "Video calling and multimedia.",
+            "Faster data transmission."],
+
+        4: ["4G - Fourth Generation",
+            "High-speed mobile broadband.",
+            "HD video streaming and online gaming.",
+            "Based on LTE technology."],
+
+        5: ["5G - Fifth Generation",
+            "Ultra-fast wireless communication.",
+            "IoT, smart cities and autonomous systems.",
+            "Low latency and massive connectivity."]
+    };
+
+    document.getElementById("details").innerHTML =
+        "<h2>" + data[gen][0] + "</h2>" +
+        "<p>" + data[gen][1] + "</p>" +
+        "<p>" + data[gen][2] + "</p>" +
+        "<p>" + data[gen][3] + "</p>";
+}
+</script>
+
+</body>
+</html>
